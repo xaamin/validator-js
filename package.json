@@ -1,0 +1,77 @@
+{
+  "name": "validatorjs-next",
+  "version": "1.0.0",
+  "description": "Laravel-compatible validation for JavaScript and TypeScript: the same rules, messages, wildcards and translations as Laravel's Validator, with async rules and a static facade.",
+  "keywords": [
+    "laravel",
+    "validator",
+    "validatorjs",
+    "validation",
+    "validate",
+    "rules",
+    "form",
+    "data validation",
+    "async validation",
+    "typescript",
+    "i18n"
+  ],
+  "main": "dist/index.js",
+  "module": "dist/index.mjs",
+  "typings": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.js"
+    },
+    "./lang/*": {
+      "types": "./dist/lang/*.d.ts",
+      "import": "./dist/lang/*.mjs",
+      "require": "./dist/lang/*.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": false,
+  "author": "Benjamin <xaamin@outlook.com>",
+  "contributors": [
+    "David <david@thejsguy.com>",
+    "Mike Erickson <codedungeon@gmail.com>",
+    "Gary Green <holegary@gmail.com>",
+    "Karol Janyst <lapkom@gmail.com>"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/xaamin/validator-js.git"
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "build": "tsup",
+    "test": "vitest run --coverage",
+    "test:watch": "vitest --coverage",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src test scripts",
+    "lang": "node scripts/generate-lang.mjs",
+    "release": "release-it",
+    "release:patch": "release-it patch",
+    "release:minor": "release-it minor",
+    "release:major": "release-it major",
+    "release:dry": "release-it --dry-run"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.0.0",
+    "@release-it/conventional-changelog": "^12.0.0",
+    "@types/node": "^22.20.7",
+    "@vitest/coverage-v8": "^2.0.0",
+    "eslint": "^9.0.0",
+    "release-it": "^21.0.3",
+    "tsup": "^8.0.0",
+    "typescript": "^5.0.0",
+    "typescript-eslint": "^8.0.0",
+    "vitest": "^2.0.0"
+  }
+}

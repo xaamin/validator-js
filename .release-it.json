@@ -1,0 +1,33 @@
+{
+  "plugins": {
+    "@release-it/conventional-changelog": {
+      "preset": {
+        "name": "angular"
+      },
+      "infile": "CHANGELOG.md",
+      "context": {
+        "host": "https://github.com",
+        "owner": "xaamin",
+        "repository": "validator-js"
+      }
+    }
+  },
+  "git": {
+    "commitMessage": "chore: release v${version}",
+    "tagName": "v${version}",
+    "requireBranch": "master"
+  },
+  "github": {
+    "release": false
+  },
+  "npm": {
+    "publish": false
+  },
+  "hooks": {
+    "before:init": [
+      "npm test",
+      "npm run build"
+    ],
+    "after:release": "echo Release v${version} complete."
+  }
+}
